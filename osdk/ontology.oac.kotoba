@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6110
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wirednetworkoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6110")
+  (:iri-base "https://itonami.cloud/ns/wired-network-operations#")
+
+  (class :wired-network-operations/ServiceDemandIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:wired-network-operations/DomainGovernedArtifact])
+    (:primary-key :wired-network-operations/intakeId)
+    (:required [:wired-network-operations/intakeId :wired-network-operations/originEndpoint :wired-network-operations/destinationEndpoint :wired-network-operations/requiredBandwidthGbps :wired-network-operations/serviceClassTier :wired-network-operations/submittedAt :wired-network-operations/isUrgent])
+    (:invariant "Every ServiceDemandIntake must have non-null originEndpoint and destinationEndpoint, and requiredBandwidthGbps must be positive.")
+    (:meaning "S-form specification for the service demand intake lifecycle, enforcing endpoint validation and bandwidth bounds before governor gate."))
+
+  (class :wired-network-operations/CarrierLicenseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:wired-network-operations/DomainGovernedArtifact])
+    (:primary-key :wired-network-operations/licenseId)
+    (:required [:wired-network-operations/licenseId :wired-network-operations/issuingAuthority :wired-network-operations/licenseType :wired-network-operations/validFrom :wired-network-operations/validUntil :wired-network-operations/isActive :wired-network-operations/intakeId])
+    (:invariant "A CarrierLicenseRecord is provisioning-eligible only if isActive is true and validUntil is after the current timestamp.")
+    (:meaning "S-form specification for carrier license verification, binding license validity windows to provisioning eligibility."))
+
+  (class :wired-network-operations/RouteCapacityScreen
+    (:extends [:kotoba/Resource])
+    (:implements [:wired-network-operations/DomainGovernedArtifact])
+    (:primary-key :wired-network-operations/screenId)
+    (:required [:wired-network-operations/screenId :wired-network-operations/candidateRoutes :wired-network-operations/feasibleRoutes :wired-network-operations/totalAvailableCapacityGbps :wired-network-operations/screenedAt :wired-network-operations/isScreenPassed :wired-network-operations/intakeId])
+    (:invariant "A RouteCapacityScreen is passed only if feasibleRoutes is greater than zero and isScreenPassed is true.")
+    (:meaning "S-form specification for route capacity screening, encoding APN feasibility thresholds and RWA constraints."))
+
+  (class :wired-network-operations/LightpathProvisioning
+    (:extends [:kotoba/Resource])
+    (:implements [:wired-network-operations/DomainGovernedArtifact])
+    (:primary-key :wired-network-operations/lightpathId)
+    (:required [:wired-network-operations/lightpathId :wired-network-operations/assignedWavelength :wired-network-operations/provisionedBandwidthGbps :wired-network-operations/provisionedAt :wired-network-operations/governorApproved :wired-network-operations/currentPhase :wired-network-operations/screenId :wired-network-operations/incidentId])
+    (:invariant "A LightpathProvisioning cannot transition to currentPhase 'active' unless governorApproved is true.")
+    (:meaning "S-form specification for lightpath lifecycle governance, enforcing governor approval before provisioning and audit logging on teardown."))
+
+  (class :wired-network-operations/NetworkIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:wired-network-operations/DomainGovernedArtifact])
+    (:primary-key :wired-network-operations/incidentId)
+    (:required [:wired-network-operations/incidentId :wired-network-operations/severityLevel :wired-network-operations/affectedEndpoints :wired-network-operations/detectedAt :wired-network-operations/isResolved :wired-network-operations/meanTimeToResolveMinutes])
+    (:invariant "A NetworkIncident with severityLevel 'critical' must have isResolved set to false until meanTimeToResolveMinutes is populated.")
+    (:meaning "S-form specification for incident classification, mapping detected faults to DMN severity levels and resolution tracking."))
+
+  (class :wired-network-operations/GovernanceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:wired-network-operations/DomainGovernedArtifact])
+    (:primary-key :wired-network-operations/auditEntryId)
+    (:required [:wired-network-operations/auditEntryId :wired-network-operations/actorIdentity :wired-network-operations/decisionOutcome :wired-network-operations/policyReference :wired-network-operations/recordedAt :wired-network-operations/isImmutable :wired-network-operations/lightpathId])
+    (:invariant "A GovernanceAuditEntry with isImmutable true must never have its decisionOutcome or policyReference modified.")
+    (:meaning "S-form specification for the governance audit ledger, ensuring immutability and traceability of all governor decisions."))
+
+  (relation :wired-network-operations/intakeRequiresLicense
+    (:from :wired-network-operations/ServiceDemandIntake)
+    (:to :wired-network-operations/CarrierLicenseRecord)
+    (:foreign-key :wired-network-operations/intakeId))
+
+  (relation :wired-network-operations/intakeTriggersScreen
+    (:from :wired-network-operations/ServiceDemandIntake)
+    (:to :wired-network-operations/RouteCapacityScreen)
+    (:foreign-key :wired-network-operations/intakeId))
+
+  (relation :wired-network-operations/screenEnablesProvisioning
+    (:from :wired-network-operations/RouteCapacityScreen)
+    (:to :wired-network-operations/LightpathProvisioning)
+    (:foreign-key :wired-network-operations/screenId))
+
+  (relation :wired-network-operations/incidentAffectsLightpath
+    (:from :wired-network-operations/NetworkIncident)
+    (:to :wired-network-operations/LightpathProvisioning)
+    (:foreign-key :wired-network-operations/incidentId))
+
+  (relation :wired-network-operations/provisioningAuditedBy
+    (:from :wired-network-operations/LightpathProvisioning)
+    (:to :wired-network-operations/GovernanceAuditEntry)
+    (:foreign-key :wired-network-operations/lightpathId))
+
+  (action :wired-network-operations/submit-demand-intake
+    (:target :wired-network-operations/ServiceDemandIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new service demand intake record from operator console or API submission."))
+
+  (action :wired-network-operations/verify-carrier-license
+    (:target :wired-network-operations/CarrierLicenseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates a carrier license against issuing-authority records and updates active status."))
+
+  (action :wired-network-operations/execute-capacity-screen
+    (:target :wired-network-operations/RouteCapacityScreen)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the APN routing-and-wavelength-assignment engine to evaluate route feasibility for a demand."))
+
+  (action :wired-network-operations/provision-lightpath
+    (:target :wired-network-operations/LightpathProvisioning)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a wavelength and activates a lightpath after governor approval of the provisioning proposal."))
+
+  (action :wired-network-operations/teardown-lightpath
+    (:target :wired-network-operations/LightpathProvisioning)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivates and releases a lightpath, returning capacity to the pool and logging the teardown."))
+
+  (action :wired-network-operations/classify-incident-severity
+    (:target :wired-network-operations/NetworkIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies the DMN incident-severity decision table to classify a detected network fault."))
+
+)
