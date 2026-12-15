@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-611-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6110",
+  "ontologySha256": "a3177f40a2af8dbe1c6caf2c6ac31bcc4c425d09dc28a8820e0dcf374b59cf1e",
+  "ontologyMetadataSha256": "a76a4afe3265a08e19b00c961b0c174c2272112b711609af1c6cd7d1f16d3ea8",
+  "sdkTreeSha256": "f437c8f41a82ab764e1bd98ce096df8bd9922d4dc7a9caae44ff7fa960f8c8c1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aa26909abcc66bd997d6f6e2ace166882430970c202f092ee88ace89e6d9a2a4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ad17a076f6a9128db3352baeaac642d066994d24f555719ab28900180e6cc25b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ce7fced9064797513bbb90242bcdb27dedffa43121c79fc93d3bf584acd6fa94"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyIncidentSeverity.ts",
+      "sha256": "b155c1b40c2da640bd3ba4c17e1a84cb757bfad2b0e383d8b9fe2d1651c3d231"
+    },
+    {
+      "path": "sdk/ontology/actions/executeCapacityScreen.ts",
+      "sha256": "240bfe9c3fbf7655a306f675c05e7bc3507f1bc45bae2411db5a1cf2f8cc20bc"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionLightpath.ts",
+      "sha256": "cea0e795de3471d7a233bd6b8d53d63fc159a1edeeb879b047174d9b2e29f0bc"
+    },
+    {
+      "path": "sdk/ontology/actions/submitDemandIntake.ts",
+      "sha256": "46cb88ef667c966be8c2dfce2dd73e3bcdabf21d721b35d4325e2cf3b1943fd8"
+    },
+    {
+      "path": "sdk/ontology/actions/teardownLightpath.ts",
+      "sha256": "993683fd3c2e89183e910a9845f0e22af0b6bf75d616e2c9abae1a5ba08e0ff3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCarrierLicense.ts",
+      "sha256": "5995231f4a662cf969fb41aca3ff9fc015259c7d5196a811df8286b02d215b9d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "78002a31c78051f089a9a730aa915d1c02fd01b0ee2bd25334898b7680866e11"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c97983e8d89d417d1df303ca0db2d900063588c4c664b0172293d5fd5f2c3f02"
+    },
+    {
+      "path": "sdk/ontology/objects/CarrierLicenseRecord.ts",
+      "sha256": "02e31f1d9f20cbebedd351d2d8b9aad23039326bc009d8261dfc7bb3d7c81979"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceAuditEntry.ts",
+      "sha256": "d212354ea00e4fdd0adae07209bf973a8789e1715b765bd98a18e3c70cde716a"
+    },
+    {
+      "path": "sdk/ontology/objects/LightpathProvisioning.ts",
+      "sha256": "d8ff1219ff1e975940e2c7409cc77d80547a742a932c43ce501e9d2dde811358"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkIncident.ts",
+      "sha256": "60f71b2323482a30459e5ab1d4b28c85cba99241f82871ca4c6542aaf0cd6341"
+    },
+    {
+      "path": "sdk/ontology/objects/RouteCapacityScreen.ts",
+      "sha256": "360fabaea0bb1e6bfe56fad5bb05c316c86c868b75c1b4361fe67b6d6a8392d5"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceDemandIntake.ts",
+      "sha256": "71dc6afd47d4128328be023403a42ebca4ff3918043b64bec1e9db96809cb109"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
