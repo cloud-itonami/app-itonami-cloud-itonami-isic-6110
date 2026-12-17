@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceDemandIntake } from './ServiceDemandIntake.js';
-import type { LightpathProvisioning } from './LightpathProvisioning.js';
+import type { Isic6110SchemeEntry } from './Isic6110SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RouteCapacityScreen {
+export namespace Isic6110Receipt {
   export type PropertyKeys =
-    | 'candidateRoutes'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'feasibleRoutes'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'isScreenPassed'
-    | 'screenedAt'
-    | 'screenId'
-    | 'totalAvailableCapacityGbps'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly intakesScreened: $SingleLinkAccessor<ServiceDemandIntake>;
-    readonly provisionedLightpaths: LightpathProvisioning.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6110SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CandidateRoutes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly candidateRoutes: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +64,45 @@ export namespace RouteCapacityScreen {
     /**
      *   property status: active
      *
-     *   display name: 'FeasibleRoutes'
-     */
-    readonly feasibleRoutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsScreenPassed'
+     *   display name: 'ReceiptId'
      */
-    readonly isScreenPassed: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScreenedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screenedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreenId'
+     *   display name: 'RootCid'
      */
-    readonly screenId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAvailableCapacityGbps'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalAvailableCapacityGbps: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace RouteCapacityScreen {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RouteCapacityScreen, RouteCapacityScreen.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6110Receipt, Isic6110Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RouteCapacityScreen.Props = keyof RouteCapacityScreen.Props,
-  > = $Osdk.Instance<RouteCapacityScreen, OPTIONS, K>;
+    K extends keyof Isic6110Receipt.Props = keyof Isic6110Receipt.Props,
+  > = $Osdk.Instance<Isic6110Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RouteCapacityScreen.Props = keyof RouteCapacityScreen.Props,
+    K extends keyof Isic6110Receipt.Props = keyof Isic6110Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RouteCapacityScreen extends $ObjectTypeDefinition {
+export interface Isic6110Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RouteCapacityScreen';
-  primaryKeyApiName: 'screenId';
+  apiName: 'Isic6110Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RouteCapacityScreen.ObjectSet;
-    props: RouteCapacityScreen.Props;
-    linksType: RouteCapacityScreen.Links;
-    strictProps: RouteCapacityScreen.StrictProps;
-    requiredProps: 'screenId';
-    apiName: 'RouteCapacityScreen';
-    description: 'An evaluation of physical route feasibility against available fibre capacity, produced by the APN routing-and-wavelength-assignment engine.';
-    displayName: 'Route Capacity Screen';
+    objectSet: Isic6110Receipt.ObjectSet;
+    props: Isic6110Receipt.Props;
+    linksType: Isic6110Receipt.Links;
+    strictProps: Isic6110Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6110Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6110.';
+    displayName: 'ISIC-6110 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface RouteCapacityScreen extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakesScreened: $ObjectMetadata.Link<ServiceDemandIntake, false>;
-      provisionedLightpaths: $ObjectMetadata.Link<LightpathProvisioning, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6110SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'screenId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CandidateRoutes'
+       *   display name: 'CanonicalTargetId'
        */
-      candidateRoutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +199,45 @@ export interface RouteCapacityScreen extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeasibleRoutes'
-       */
-      feasibleRoutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsScreenPassed'
+       *   display name: 'ReceiptId'
        */
-      isScreenPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreenedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      screenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreenId'
+       *   display name: 'RootCid'
        */
-      screenId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAvailableCapacityGbps'
+       *   display name: 'SchemeEntryId'
        */
-      totalAvailableCapacityGbps: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface RouteCapacityScreen extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RouteCapacityScreen';
+    rid: 'ri.Isic6110Receipt';
     status: 'ACTIVE';
-    titleProperty: 'screenId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RouteCapacityScreen = {
+export const Isic6110Receipt = {
   type: 'object',
-  apiName: 'RouteCapacityScreen',
+  apiName: 'Isic6110Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'screenId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RouteCapacityScreen',
+    rid: 'ri.Isic6110Receipt',
   },
-} satisfies RouteCapacityScreen & { internalDoNotUseMetadata: { rid: string } } as RouteCapacityScreen;
+} satisfies Isic6110Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6110Receipt;

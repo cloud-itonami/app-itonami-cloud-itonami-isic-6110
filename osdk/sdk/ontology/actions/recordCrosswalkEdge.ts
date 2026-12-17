@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace teardownLightpath {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedWavelength: {
-      displayName: 'AssignedWavelength';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,10 +29,10 @@ export namespace teardownLightpath {
       nullable: false;
       type: 'timestamp';
     };
-    currentPhase: {
-      displayName: 'CurrentPhase';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -47,40 +53,34 @@ export namespace teardownLightpath {
       nullable: false;
       type: 'string';
     };
-    governorApproved: {
-      displayName: 'GovernorApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    incidentId: {
-      displayName: 'IncidentId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    lightpathId: {
-      displayName: 'LightpathId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    provisionedAt: {
-      displayName: 'ProvisionedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    provisionedBandwidthGbps: {
-      displayName: 'ProvisionedBandwidthGbps';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    screenId: {
-      displayName: 'ScreenId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,14 +98,16 @@ export namespace teardownLightpath {
   };
 
   /**
-   * Deactivates and releases a lightpath, returning capacity to the pool and logging the teardown.
+   * Record a verified crosswalk edge from ISIC-6110.
    */
   export interface Params {
-    readonly assignedWavelength: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentPhase?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,17 +115,15 @@ export namespace teardownLightpath {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly incidentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lightpathId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provisionedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly provisionedBandwidthGbps: ActionParam.PrimitiveType<'double'>;
-
-    readonly screenId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace teardownLightpath {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deactivates and releases a lightpath, returning capacity to the pool and logging the teardown.
+     * Record a verified crosswalk edge from ISIC-6110.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: teardownLightpath.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<teardownLightpath.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Deactivates and releases a lightpath, returning capacity to the pool and logging the teardown.
+ * Record a verified crosswalk edge from ISIC-6110.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} assignedWavelength
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [currentPhase]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [governorApproved]
- * @param {ActionParam.PrimitiveType<"string">} [incidentId]
- * @param {ActionParam.PrimitiveType<"string">} lightpathId
- * @param {ActionParam.PrimitiveType<"timestamp">} provisionedAt
- * @param {ActionParam.PrimitiveType<"double">} provisionedBandwidthGbps
- * @param {ActionParam.PrimitiveType<"string">} [screenId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface teardownLightpath extends ActionDefinition<teardownLightpath.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'teardownLightpath';
-    description: 'Deactivates and releases a lightpath, returning capacity to the pool and logging the teardown.';
-    displayName: 'Teardown Lightpath';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-6110.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      LightpathProvisioning: {
+      Isic6110CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: teardownLightpath.ParamsDefinition;
-    rid: 'ri.action.teardown-lightpath';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'teardown-lightpath';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: teardownLightpath.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'teardownLightpath';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'teardown-lightpath';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const teardownLightpath: teardownLightpath = {
-  apiName: 'teardownLightpath',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'teardown-lightpath',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

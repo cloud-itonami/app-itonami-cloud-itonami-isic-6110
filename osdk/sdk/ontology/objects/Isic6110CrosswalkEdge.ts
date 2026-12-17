@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceDemandIntake } from './ServiceDemandIntake.js';
+import type { Isic6110ConceptNode } from './Isic6110ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CarrierLicenseRecord {
+export namespace Isic6110CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'isActive'
-    | 'issuingAuthority'
-    | 'licenseId'
-    | 'licenseType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validFrom'
-    | 'validUntil';
+    | 'validationDigest';
 
   export interface Links {
-    readonly intakesRequiringLicense: $SingleLinkAccessor<ServiceDemandIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6110ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -63,33 +82,33 @@ export namespace CarrierLicenseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly licenseId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,50 +121,38 @@ export namespace CarrierLicenseRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidFrom'
-     */
-    readonly validFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidUntil'
-     */
-    readonly validUntil: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CarrierLicenseRecord, CarrierLicenseRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6110CrosswalkEdge, Isic6110CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CarrierLicenseRecord.Props = keyof CarrierLicenseRecord.Props,
-  > = $Osdk.Instance<CarrierLicenseRecord, OPTIONS, K>;
+    K extends keyof Isic6110CrosswalkEdge.Props = keyof Isic6110CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6110CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CarrierLicenseRecord.Props = keyof CarrierLicenseRecord.Props,
+    K extends keyof Isic6110CrosswalkEdge.Props = keyof Isic6110CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CarrierLicenseRecord extends $ObjectTypeDefinition {
+export interface Isic6110CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CarrierLicenseRecord';
-  primaryKeyApiName: 'licenseId';
+  apiName: 'Isic6110CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CarrierLicenseRecord.ObjectSet;
-    props: CarrierLicenseRecord.Props;
-    linksType: CarrierLicenseRecord.Links;
-    strictProps: CarrierLicenseRecord.StrictProps;
-    requiredProps: 'licenseId';
-    apiName: 'CarrierLicenseRecord';
-    description: 'A regulatory authorization (right-of-way, carrier license, or dark-fibre lease) required before route provisioning can proceed.';
-    displayName: 'Carrier License Record';
+    objectSet: Isic6110CrosswalkEdge.ObjectSet;
+    props: Isic6110CrosswalkEdge.Props;
+    linksType: Isic6110CrosswalkEdge.Links;
+    strictProps: Isic6110CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6110CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6110 concepts to external registries.';
+    displayName: 'ISIC-6110 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,42 @@ export interface CarrierLicenseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakesRequiringLicense: $ObjectMetadata.Link<ServiceDemandIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6110ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'licenseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,33 +217,33 @@ export interface CarrierLicenseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'MappingRelation'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'RepositoryAnchorId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseId'
+       *   display name: 'TargetConceptCode'
        */
-      licenseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'TargetSchemeCode'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,34 +256,22 @@ export interface CarrierLicenseRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidFrom'
-       */
-      validFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidUntil'
-       */
-      validUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CarrierLicenseRecord';
+    rid: 'ri.Isic6110CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'licenseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CarrierLicenseRecord = {
+export const Isic6110CrosswalkEdge = {
   type: 'object',
-  apiName: 'CarrierLicenseRecord',
+  apiName: 'Isic6110CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'licenseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CarrierLicenseRecord',
+    rid: 'ri.Isic6110CrosswalkEdge',
   },
-} satisfies CarrierLicenseRecord & { internalDoNotUseMetadata: { rid: string } } as CarrierLicenseRecord;
+} satisfies Isic6110CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6110CrosswalkEdge;

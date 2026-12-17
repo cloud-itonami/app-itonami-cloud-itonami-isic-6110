@@ -1,6 +1,6 @@
-export { CarrierLicenseRecord } from './objects/CarrierLicenseRecord.js';
-export { GovernanceAuditEntry } from './objects/GovernanceAuditEntry.js';
-export { LightpathProvisioning } from './objects/LightpathProvisioning.js';
-export { NetworkIncident } from './objects/NetworkIncident.js';
-export { RouteCapacityScreen } from './objects/RouteCapacityScreen.js';
-export { ServiceDemandIntake } from './objects/ServiceDemandIntake.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6110ConceptNode } from './objects/Isic6110ConceptNode.js';
+export { Isic6110CrosswalkEdge } from './objects/Isic6110CrosswalkEdge.js';
+export { Isic6110Receipt } from './objects/Isic6110Receipt.js';
+export { Isic6110SchemeEntry } from './objects/Isic6110SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
