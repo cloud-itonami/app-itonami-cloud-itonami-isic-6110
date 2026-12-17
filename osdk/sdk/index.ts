@@ -1,23 +1,16 @@
-export {
-  classifyIncidentSeverity,
-  executeCapacityScreen,
-  provisionLightpath,
-  submitDemandIntake,
-  teardownLightpath,
-  verifyCarrierLicense,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CarrierLicenseRecord,
-  GovernanceAuditEntry,
-  LightpathProvisioning,
-  NetworkIncident,
-  RouteCapacityScreen,
-  ServiceDemandIntake,
+  RepositoryAnchor,
+  Isic6110ConceptNode,
+  Isic6110CrosswalkEdge,
+  Isic6110Receipt,
+  Isic6110SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

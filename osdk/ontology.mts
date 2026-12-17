@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,297 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objServiceDemandIntake = defineObject({
-  apiName: "ServiceDemandIntake",
-  displayName: "Service Demand Intake",
-  pluralDisplayName: "Service Demand Intakes",
-  description: "A customer-facing request for wired telecommunications capacity, capturing origin/destination endpoints, required bandwidth, and service-class tier.",
-  primaryKeyPropertyApiName: "intakeId",
-  titlePropertyApiName: "intakeId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIsic6110SchemeEntry = defineObject({
+  apiName: "Isic6110SchemeEntry",
+  displayName: "ISIC-6110 Scheme Entry",
+  pluralDisplayName: "ISIC-6110 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-6110).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    intakeId: str(),
-    originEndpoint: str(),
-    destinationEndpoint: str(),
-    requiredBandwidthGbps: dbl(),
-    serviceClassTier: str(),
-    submittedAt: ts(),
-    isUrgent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCarrierLicenseRecord = defineObject({
-  apiName: "CarrierLicenseRecord",
-  displayName: "Carrier License Record",
-  pluralDisplayName: "Carrier License Records",
-  description: "A regulatory authorization (right-of-way, carrier license, or dark-fibre lease) required before route provisioning can proceed.",
-  primaryKeyPropertyApiName: "licenseId",
-  titlePropertyApiName: "licenseId",
+export const objIsic6110ConceptNode = defineObject({
+  apiName: "Isic6110ConceptNode",
+  displayName: "ISIC-6110 Concept Node",
+  pluralDisplayName: "ISIC-6110 Concept Nodes",
+  description: "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    licenseId: str(),
-    issuingAuthority: str(),
-    licenseType: str(),
-    validFrom: ts(),
-    validUntil: ts(),
-    isActive: bool(),
-    intakeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRouteCapacityScreen = defineObject({
-  apiName: "RouteCapacityScreen",
-  displayName: "Route Capacity Screen",
-  pluralDisplayName: "Route Capacity Screens",
-  description: "An evaluation of physical route feasibility against available fibre capacity, produced by the APN routing-and-wavelength-assignment engine.",
-  primaryKeyPropertyApiName: "screenId",
-  titlePropertyApiName: "screenId",
+export const objIsic6110CrosswalkEdge = defineObject({
+  apiName: "Isic6110CrosswalkEdge",
+  displayName: "ISIC-6110 Crosswalk Edge",
+  pluralDisplayName: "ISIC-6110 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISIC-6110 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    screenId: str(),
-    candidateRoutes: int(),
-    feasibleRoutes: int(),
-    totalAvailableCapacityGbps: dbl(),
-    screenedAt: ts(),
-    isScreenPassed: bool(),
-    intakeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objLightpathProvisioning = defineObject({
-  apiName: "LightpathProvisioning",
-  displayName: "Lightpath Provisioning",
-  pluralDisplayName: "Lightpath Provisionings",
-  description: "An active lightpath assignment connecting two endpoints, governed by the network-provisioning governor and tracked through BPMN lifecycle.",
-  primaryKeyPropertyApiName: "lightpathId",
-  titlePropertyApiName: "lightpathId",
+export const objIsic6110Receipt = defineObject({
+  apiName: "Isic6110Receipt",
+  displayName: "ISIC-6110 Yataverse Receipt",
+  pluralDisplayName: "ISIC-6110 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISIC-6110.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    lightpathId: str(),
-    assignedWavelength: int(),
-    provisionedBandwidthGbps: dbl(),
-    provisionedAt: ts(),
-    governorApproved: bool(),
-    currentPhase: str(),
-    screenId: str(),
-    incidentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objNetworkIncident = defineObject({
-  apiName: "NetworkIncident",
-  displayName: "Network Incident",
-  pluralDisplayName: "Network Incidents",
-  description: "A detected fault or degradation event on the wired network, classified by severity via the DMN incident-severity decision table.",
-  primaryKeyPropertyApiName: "incidentId",
-  titlePropertyApiName: "incidentId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    incidentId: str(),
-    severityLevel: str(),
-    affectedEndpoints: str(),
-    detectedAt: ts(),
-    isResolved: bool(),
-    meanTimeToResolveMinutes: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGovernanceAuditEntry = defineObject({
-  apiName: "GovernanceAuditEntry",
-  displayName: "Governance Audit Entry",
-  pluralDisplayName: "Governance Audit Entrys",
-  description: "An immutable ledger entry recording a governance decision, governor actuation, or policy override for traceability.",
-  primaryKeyPropertyApiName: "auditEntryId",
-  titlePropertyApiName: "auditEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    auditEntryId: str(),
-    actorIdentity: str(),
-    decisionOutcome: str(),
-    policyReference: str(),
-    recordedAt: ts(),
-    isImmutable: bool(),
-    lightpathId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkIntakeRequiresLicense = defineLink({
-  apiName: "intakeRequiresLicense",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objServiceDemandIntake,
+    object: objIsic6110SchemeEntry,
     metadata: {
-      apiName: "requiredLicenses",
-      displayName: "requiredLicenses",
-      pluralDisplayName: "requiredLicenses",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCarrierLicenseRecord,
+    object: objIsic6110ConceptNode,
     metadata: {
-      apiName: "intakesRequiringLicense",
-      displayName: "intakesRequiringLicense",
-      pluralDisplayName: "intakesRequiringLicense",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "intakeId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkIntakeTriggersScreen = defineLink({
-  apiName: "intakeTriggersScreen",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objServiceDemandIntake,
+    object: objIsic6110ConceptNode,
     metadata: {
-      apiName: "capacityScreens",
-      displayName: "capacityScreens",
-      pluralDisplayName: "capacityScreens",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRouteCapacityScreen,
+    object: objIsic6110CrosswalkEdge,
     metadata: {
-      apiName: "intakesScreened",
-      displayName: "intakesScreened",
-      pluralDisplayName: "intakesScreened",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "intakeId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkScreenEnablesProvisioning = defineLink({
-  apiName: "screenEnablesProvisioning",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objRouteCapacityScreen,
+    object: objIsic6110SchemeEntry,
     metadata: {
-      apiName: "provisionedLightpaths",
-      displayName: "provisionedLightpaths",
-      pluralDisplayName: "provisionedLightpaths",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLightpathProvisioning,
+    object: objIsic6110Receipt,
     metadata: {
-      apiName: "enablingScreen",
-      displayName: "enablingScreen",
-      pluralDisplayName: "enablingScreen",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "screenId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkIncidentAffectsLightpath = defineLink({
-  apiName: "incidentAffectsLightpath",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isic6110ToRepositoryAnchor",
   one: {
-    object: objNetworkIncident,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "affectedLightpaths",
-      displayName: "affectedLightpaths",
-      pluralDisplayName: "affectedLightpaths",
+      apiName: "isic6110GovernedRecords",
+      displayName: "isic6110GovernedRecords",
+      pluralDisplayName: "isic6110GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLightpathProvisioning,
+    object: objIsic6110SchemeEntry,
     metadata: {
-      apiName: "incidentAffecting",
-      displayName: "incidentAffecting",
-      pluralDisplayName: "incidentAffecting",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "incidentId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkProvisioningAuditedBy = defineLink({
-  apiName: "provisioningAuditedBy",
+export const linkToCanonicalParent = defineLink({
+  apiName: "isic6110ToCanonicalParent",
   one: {
-    object: objLightpathProvisioning,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "auditEntries",
-      displayName: "auditEntries",
-      pluralDisplayName: "auditEntries",
+      apiName: "isic6110SchemeItems",
+      displayName: "isic6110SchemeItems",
+      pluralDisplayName: "isic6110SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernanceAuditEntry,
+    object: objIsic6110SchemeEntry,
     metadata: {
-      apiName: "auditedProvisioning",
-      displayName: "auditedProvisioning",
-      pluralDisplayName: "auditedProvisioning",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "lightpathId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionSubmitDemandIntake = defineCreateObjectAction({
-  objectType: objServiceDemandIntake,
-  apiName: "submit-demand-intake",
-  displayName: "Submit Demand Intake",
-  description: "Creates a new service demand intake record from operator console or API submission.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIsic6110SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISIC-6110 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    intakeId: reqStr(),
-    originEndpoint: reqStr(),
-    destinationEndpoint: reqStr(),
-    requiredBandwidthGbps: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -328,17 +363,17 @@ export const actionSubmitDemandIntake = defineCreateObjectAction({
   },
 });
 
-export const actionVerifyCarrierLicense = defineCreateObjectAction({
-  objectType: objCarrierLicenseRecord,
-  apiName: "verify-carrier-license",
-  displayName: "Verify Carrier License",
-  description: "Validates a carrier license against issuing-authority records and updates active status.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIsic6110ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISIC-6110 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    licenseId: reqStr(),
-    issuingAuthority: reqStr(),
-    licenseType: reqStr(),
-    validFrom: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -347,74 +382,17 @@ export const actionVerifyCarrierLicense = defineCreateObjectAction({
   },
 });
 
-export const actionExecuteCapacityScreen = defineCreateObjectAction({
-  objectType: objRouteCapacityScreen,
-  apiName: "execute-capacity-screen",
-  displayName: "Execute Capacity Screen",
-  description: "Runs the APN routing-and-wavelength-assignment engine to evaluate route feasibility for a demand.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIsic6110CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISIC-6110.",
   status: "active",
   parameterConfiguration: {
-    screenId: reqStr(),
-    candidateRoutes: reqInt(),
-    feasibleRoutes: reqInt(),
-    totalAvailableCapacityGbps: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProvisionLightpath = defineCreateObjectAction({
-  objectType: objLightpathProvisioning,
-  apiName: "provision-lightpath",
-  displayName: "Provision Lightpath",
-  description: "Assigns a wavelength and activates a lightpath after governor approval of the provisioning proposal.",
-  status: "active",
-  parameterConfiguration: {
-    lightpathId: reqStr(),
-    assignedWavelength: reqInt(),
-    provisionedBandwidthGbps: reqDbl(),
-    provisionedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionTeardownLightpath = defineCreateObjectAction({
-  objectType: objLightpathProvisioning,
-  apiName: "teardown-lightpath",
-  displayName: "Teardown Lightpath",
-  description: "Deactivates and releases a lightpath, returning capacity to the pool and logging the teardown.",
-  status: "active",
-  parameterConfiguration: {
-    lightpathId: reqStr(),
-    assignedWavelength: reqInt(),
-    provisionedBandwidthGbps: reqDbl(),
-    provisionedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionClassifyIncidentSeverity = defineCreateObjectAction({
-  objectType: objNetworkIncident,
-  apiName: "classify-incident-severity",
-  displayName: "Classify Incident Severity",
-  description: "Applies the DMN incident-severity decision table to classify a detected network fault.",
-  status: "active",
-  parameterConfiguration: {
-    incidentId: reqStr(),
-    severityLevel: reqStr(),
-    affectedEndpoints: reqStr(),
-    detectedAt: reqTs(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
